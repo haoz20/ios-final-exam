@@ -11,6 +11,7 @@ import SDWebImageSwiftUI
 struct MoviesListView: View {
     
     @State private var vm: MoviesListViewModel = MoviesListViewModel()
+    @State private var selectedMovie : MovieModel?
     
     let columns: [GridItem] = [
         GridItem(.flexible(), spacing: 16),
@@ -22,17 +23,20 @@ struct MoviesListView: View {
         NavigationStack {
             VStack {
                 Picker("Filter Movies", selection: $vm.selectedSegment) {
-                                    ForEach(MoviesListViewModel.Segment.allCases, id: \.self) { segment in
-                                        Text(segment.rawValue).tag(segment)
-                                    }
-                                }
-                                .pickerStyle(.segmented)
+                    ForEach(MoviesListViewModel.Segment.allCases, id: \.self) { segment in
+                        Text(segment.rawValue).tag(segment)
+                    }
+                }
+                .pickerStyle(.segmented)
                 
                 ScrollView() {
                     
                     LazyVGrid(columns: columns) {
                         ForEach(vm.filteredMovies, id:\.id) { movie in
                             MovieCardView(movie: movie)
+                                .onTapGesture {
+                                    self.selectedMovie = movie
+                                }
                         }
                     }
                 }
@@ -40,6 +44,10 @@ struct MoviesListView: View {
             }
             .navigationTitle("Minor Cineplex")
             .padding(.horizontal)
+            .sheet(item: $selectedMovie) { movie in
+                MovieDetailView(movie: movie)
+            }
+            
         }
     }
     

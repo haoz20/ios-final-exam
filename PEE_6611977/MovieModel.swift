@@ -17,16 +17,23 @@ struct MovieModel: Codable, Identifiable {
     let id: Int
     let titleEN: String
     let posterUrl: String
+    let wideScreenUrl: String?
     let releaseDate: String
     let genre: String
     let nowShowing: String?
+    let duration: Int
+    let synopsis: String?
+    let trMp4: String?
     
     enum CodingKeys: String, CodingKey {
         case titleEN = "title_en"
         case posterUrl = "poster_url"
+        case wideScreenUrl = "widescreen_url"
         case releaseDate = "release_date"
         case nowShowing = "now_showing"
-        case id, genre
+        case synopsis = "synopsis_en"
+        case trMp4 = "tr_mp4"
+        case id, genre, duration
     }
     
     var formattedReleaseDate: String {

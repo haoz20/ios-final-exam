@@ -7,11 +7,11 @@
 
 import SwiftUI
 
-struct MianTabView: View {
+struct MainTabView: View {
     var body: some View {
         TabView {
             Tab("Movies", systemImage: "") {
-                
+                MoviesListView()
             }
             Tab("Cinemas", systemImage: "") {
                 
@@ -21,5 +21,5 @@ struct MianTabView: View {
 }
 
 #Preview {
-    MianTabView()
+    MainTabView()
 }
