@@ -10,11 +10,11 @@ import SwiftUI
 struct MainTabView: View {
     var body: some View {
         TabView {
-            Tab("Movies", systemImage: "") {
+            Tab("Movies", systemImage: "movieclapper") {
                 MoviesListView()
             }
-            Tab("Cinemas", systemImage: "") {
-                
+            Tab("Cinemas", systemImage: "building.2") {
+                CinemasListView()
             }
         }
     }

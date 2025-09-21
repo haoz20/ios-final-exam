@@ -43,6 +43,7 @@ struct MoviesListView: View {
                 
             }
             .navigationTitle("Minor Cineplex")
+            .navigationBarTitleDisplayMode(.automatic)
             .padding(.horizontal)
             .sheet(item: $selectedMovie) { movie in
                 MovieDetailView(movie: movie)
